@@ -3,61 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talent 360 AI</title>
+<title>TALENT 360 AI</title>
+
 <style>
+*{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#062c30,#087f65);
- color:white;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#062c30,#087f65);
+color:white;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
 .card{
- width:85%;
- max-width:400px;
- background:white;
- color:#173c35;
- padding:25px;
- border-radius:24px;
- text-align:center;
- box-shadow:0 15px 40px #0004;
+width:100%;
+max-width:420px;
+background:white;
+color:#173c35;
+padding:25px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 40px #0004;
 }
-.logo{
- font-size:60px;
+.logo{font-size:60px}
+h1{color:#087f65}
+button,input{
+width:100%;
+padding:15px;
+margin:7px 0;
+border-radius:12px;
+font-size:16px;
 }
-h1{color:#087f65;}
-input,button{
- width:100%;
- box-sizing:border-box;
- padding:15px;
- margin:8px 0;
- border-radius:12px;
- font-size:16px;
-}
-input{border:1px solid #bbb;}
+input{border:1px solid #aaa}
 button{
- background:#087f65;
- color:white;
- border:0;
- cursor:pointer;
+background:#087f65;
+color:white;
+border:0;
+cursor:pointer;
 }
+.secondary{background:#153b50}
+.back{background:#777}
+.hidden{display:none}
 </style>
 </head>
+
 <body>
 <div class="card">
 <div class="logo">🎓</div>
 <h1>TALENT 360 AI</h1>
 <p>Iste’doddan imkoniyat sari!</p>
 <hr>
-<h2>Shaxsiy kabinet</h2>
-<form onsubmit="event.preventDefault();alert('Bu hozircha demo sahifa.');">
-<input type="text" placeholder="Login" required>
-<input type="password" placeholder="Parol" required>
-<button type="submit">Kirish</button>
-</form>
+
+<div id="home">
+<h2>Xush kelibsiz!</h2>
+<button onclick="openLogin('Talaba')">
+👩‍🎓 Talaba kabineti
+</button>
+<button class="secondary"
+onclick="openLogin('Administrator')">
+🛡 Administrator kabineti
+</button>
 </div>
+
+<div id="login" class="hidden">
+<h2 id="roleTitle"></h2>
+<input id="username" placeholder="Login">
+<input id="password" type="password" placeholder="Parol">
+<button onclick="enter()">Kirish</button>
+<button id="registerBtn"
+onclick="registerUser()">Ro‘yxatdan o‘tish</button>
+<button class="back" onclick="show('home')">
+Orqaga
+</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<h2 id="welcome"></h2>
+<div id="menu"></div>
+<button class="back" onclick="logout()">
+Chiqish
+</button>
+</div>
+
+</div>
+
+<script>
+let role="";
+let user="";
+
+function show(id){
+["home","login","dashboard"].forEach(x=>{
+document.getElementById(x).classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
+}
+
+function openLogin(r){
+role=r;
+document.getElementById("roleTitle").textContent=r+" kabineti";
+document.getElementById("registerBtn").style.display=
+r==="Talaba"?"block":"none";
+show("login");
+}
+
+function registerUser(){
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+if(!u || !p){
+alert("Login va parolni kiriting!");
+return;
+}
+localStorage.setItem("demoUser",u);
+localStorage.setItem("demoPass",p);
+alert("Demo profil yaratildi!");
+}
+
+function enter(){
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+if(!u || !p){
+alert("Login va parolni kiriting!");
+return;
+}
+if(role==="Talaba" &&
+(u!==localStorage.getItem("demoUser") ||
+p!==localStorage.getItem("demoPass"))){
+alert("Avval ro‘yxatdan o‘ting yoki ma’lumotlarni tekshiring.");
+return;
+}
+user=u;
+document.getElementById("welcome").textContent=
+"Xush kelibsiz, "+user+"!";
+
+let items=role==="Talaba"?
+["👤 Mening profilim","🧠 Qobiliyat testi",
+"🏆 Tanlovlar","🎯 Tavsiyalar","📊 Natijalar"]:
+["👥 Talabalar","🏆 Tanlovlarni boshqarish",
+"📊 Statistika"];
+
+let menu=document.getElementById("menu");
+menu.innerHTML="";
+items.forEach(item=>{
+let b=document.createElement("button");
+b.textContent=item;
+b.onclick=()=>alert("Bu bo‘lim hali demo rejimida.");
+menu.appendChild(b);
+});
+show("dashboard");
+}
+
+function logout(){
+document.getElementById("password").value="";
+show("home");
+}
+</script>
 </body>
 </html>
